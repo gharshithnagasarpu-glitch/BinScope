@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>BinScope</string>
+<key>CFBundleExecutable</key><string>BinScope</string>
+<key>CFBundleIdentifier</key><string>local.binscope.ewm</string>
+<key>CFBundleShortVersionString</key><string>2.3.2</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleIconFile</key><string>BinScope</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSMicrophoneUsageDescription</key><string>Dictate your SAP question locally when you select the microphone.</string>
+<key>NSSpeechRecognitionUsageDescription</key><string>Transcribe questions with on-device speech recognition.</string>
+<key>NSScreenCaptureUsageDescription</key><string>Read one frame of your selected native SAP Logon Access session for local SAP text recognition.</string>
+<key>NSCameraUsageDescription</key><string>Read a label or EWM document with an on-demand camera snapshot processed locally.</string>
+</dict></plist>

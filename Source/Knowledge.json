@@ -1,0 +1,156 @@
+[
+  {
+    "kind": "SAP Help",
+    "title": "MFS in the Warehouse Management Monitor",
+    "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9832125c23154a179bfa1784cdc9577a/b02618545685024be10000000a44176d.html",
+    "tags": "mfs plc channel telegram handshake ack dispatch buffer task monitor",
+    "summary": "Inspect the MFS monitor objects for the affected task and channel; related telegrams, task creation logs, application logs and APC TCP logs can supply separate evidence. An empty result is not proof of failure."
+  },
+  {
+    "kind": "SAP Help",
+    "title": "Structure of the MFS",
+    "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9832125c23154a179bfa1784cdc9577a/39cbcb53ad377114e10000000a174cb4.html",
+    "tags": "mfs plc communication point conveyor identification point routing task layout",
+    "summary": "MFS can split material flow into stages. Communication channels connect a PLC to SAP; communication points and resources represent the equipment and route. Confirm the configured stage before expecting a telegram."
+  },
+  {
+    "kind": "SAP Help",
+    "title": "Setting Up the Material Flow System",
+    "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9832125c23154a179bfa1784cdc9577a/48d04dbeace2581ce10000000a42189c.html",
+    "tags": "mfs apc plc pco channel host port tcp routing",
+    "summary": "SAP supports APC direct PLC communication and PCo-mediated arrangements. The communication setup and point dependencies should be compared with the intended topology in display mode; do not assume the connection endpoint."
+  },
+  {
+    "kind": "SAP Help",
+    "title": "Warehouse Management Monitor",
+    "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9832125c23154a179bfa1784cdc9577a/51cdcb53ad377114e10000000a174cb4.html",
+    "tags": "monitor warehouse stock bin task order delivery physical inventory status",
+    "summary": "Monitor nodes expose warehouse documents and operational objects. Node variants and selection criteria can alter returned rows. Scope checks to warehouse, exact object, filters and status."
+  },
+  {
+    "kind": "SAP Learning",
+    "title": "Applying Warehouse Process Types",
+    "url": "https://learning.sap.com/courses/customizing-core-processes-in-sap-s-4hana-ewm/applying-warehouse-process-types_f492e29e-142c-4f5a-b807-f0693cac88d1",
+    "tags": "wpt warehouse process type determination inbound outbound goods receipt issue task",
+    "summary": "Warehouse process type defines the intended activity. Determination may depend on warehouse, document category/type, item type, priority and a control indicator. Compare actual determination inputs rather than assume a default."
+  },
+  {
+    "kind": "SAP Learning",
+    "title": "Process-Oriented Storage Control",
+    "url": "https://learning.sap.com/courses/basic-customizing-in-sap-s-4hana-ewm/configuring-process-oriented-storage-control",
+    "tags": "posc storage process inbound packing deconsolidation putaway task",
+    "summary": "A multistep storage process may involve HU-level intermediate work before the final product task. Review the process steps and current task state."
+  },
+  {
+    "kind": "SAP Learning",
+    "title": "Layout-Oriented Storage Control",
+    "url": "https://learning.sap.com/courses/basic-customizing-in-sap-s-4hana-ewm/understanding-layout-oriented-storage-control",
+    "tags": "losc layout identification point intermediate routing conveyor putaway",
+    "summary": "A warehouse layout can introduce intermediate destinations. SAP determines process-oriented control before layout-oriented control; compare the resulting sequence with the actual task."
+  },
+  {
+    "kind": "SAP Learning",
+    "title": "Processing Goods Receipt",
+    "url": "https://learning.sap.com/courses/processes-in-sap-s-4hana-ewm/processing-goods-receipt",
+    "tags": "inbound goods receipt gr putaway hu delivery warehouse order",
+    "summary": "The timing of receipt posting and putaway task processing can differ by configuration. Compare the delivery, warehouse tasks, handling unit and receipt document before diagnosing incomplete putaway."
+  },
+  {
+    "kind": "SAP Learning",
+    "title": "Processing Goods for Shipping",
+    "url": "https://learning.sap.com/courses/processes-in-sap-s-4hana-ewm/processing-goods-for-shipping",
+    "tags": "outbound picking shipping goods issue delivery warehouse orders partial",
+    "summary": "Outbound processing includes warehouse work and delivery status. A partial delivery is not necessarily a complete shipment; inspect the specific item and open quantity."
+  },
+  {
+    "kind": "SAP Learning",
+    "title": "Managing Resources",
+    "url": "https://learning.sap.com/courses/resource-management-in-sap-ewm/managing-resources",
+    "tags": "rf resource queue order assignment warehouse task resource group",
+    "summary": "Resources can receive work according to allowed queues and sequence. Compare the order queue and resource group with current assignments and eligibility."
+  },
+  {
+    "kind": "SAP Learning",
+    "title": "Creating Warehouse Orders",
+    "url": "https://learning.sap.com/courses/customizing-core-processes-in-sap-s-4hana-ewm/creating-warehouse-orders_eb663ab0-2df1-4ddf-b852-cd76fefa42cd",
+    "tags": "warehouse order wocr task consolidation limits activity area",
+    "summary": "Warehouse order creation can group tasks using search rules, filters and limits. Review the assigned rule, activity area and actual tasks rather than assume all tasks belong together."
+  },
+  {
+    "kind": "SAP Help",
+    "title": "Message Queue Monitoring",
+    "url": "https://help.sap.com/docs/PRODUCT_ID/3d97bec9bf1649099384bb8167df3cf2/a637135212673e3ae10000000a441470.html",
+    "tags": "qrfc smq1 smq2 sysfail integration queue application log",
+    "summary": "EWM queue-monitor nodes expose qRFC status and related application logs. Correlate the first failed queue unit with the sender, receiver and affected object; no retry is implied."
+  },
+  {
+    "kind": "SAP Learning",
+    "title": "Processes in SAP S/4HANA EWM",
+    "url": "https://learning.sap.com/courses/processes-in-sap-s-4hana-ewm",
+    "tags": "ewm physical inventory stock counts inbound outbound mobile warehouse monitoring",
+    "summary": "Official course covers receiving, shipping, internal warehouse work, physical inventory, monitoring and RF. Use the matching lesson for the specific process."
+  },
+  {
+    "kind": "GitHub reference (third party)",
+    "title": "PLC Sim",
+    "url": "https://github.com/dominik-tylczynski/mfs-plc-sim",
+    "tags": "mfs plc simulator telegram tcp emulator transport acknowledgment",
+    "summary": "Open-source external simulator supports TCP telegram messaging with SAP MFS. Source is saved for reference. Example framing and integration settings are not evidence of a specific SAP system or connection; never run its code automatically."
+  },
+  {
+    "kind": "GitHub reference (archived SAP project)",
+    "title": "EWM Cloud Robotics",
+    "url": "https://github.com/SAP-archive/ewm-cloud-robotics",
+    "tags": "robotics robot warehouse order task integration wcu cloud",
+    "summary": "Archived sample integration connects warehouse execution with robotics via cloud components. It is a historical technical reference, not a supported implementation or proof that robotics is configured."
+  },
+  {
+    "kind": "SAP Knowledge Base (public preview)",
+    "title": "List of APIs for Extended Warehouse Management",
+    "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3115182",
+    "tags": "api odata rest warehouse resource physical inventory warehouse order task service",
+    "summary": "The public preview indexes EWM APIs. Check the installed release and authorized API documentation before using any service. No live API access is configured in BinScope."
+  },
+  {
+    "kind": "GitHub reference (third party)",
+    "title": "Voodoo SAP pick-to-light example",
+    "url": "https://github.com/tblumenau/Voodoo-SAP",
+    "tags": "pick to light warehouse device integration automation rest hu picking abap",
+    "summary": "MIT-licensed example connects warehouse pick instructions to external pick-to-light equipment. Compare interface design only; no code is executed and no device integration is configured."
+  },
+  {
+    "kind": "GitHub reference (third party)",
+    "title": "NVIDIA EWM WMS adapter",
+    "url": "https://github.com/NVIDIA-AI-Blueprints/Multi-Agent-Intelligent-Warehouse/blob/main/src/adapters/wms/sap_ewm.py",
+    "tags": "ewm adapter odata rfc rest warehouse stock inventory api integration",
+    "summary": "Apache-licensed sample WMS adapter contains illustrative EWM REST and RFC integration logic. Review it alongside released SAP APIs; sample assumptions do not establish the target system configuration or authorization."
+  },
+  {
+    "kind": "SAP Help",
+    "title": "LW01 MFS Topology: CPIN/CPDEC/CPOUT and Segments MFS01/MFS02",
+    "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9832125c23154a179bfa1784cdc9577a/39cbcb53ad377114e10000000a174cb4.html",
+    "tags": "lw01 mfs cpin cpdec cpout cperr mfcpin mfs01 mfs02 mfs03 wpt 3090 3091 3092 topology segment",
+    "summary": "Training reference for LW01: CPIN (MI, bin MFCPIN), CPDEC (MD, MFCPDEC), CPOUT (MO, MFCPOUT), CPERR (ME, MFCPERR), segments MFS01 (CPIN to CPDEC, cap 1), MFS02 (CPDEC to CPOUT, cap 1), MFS03 (CPDEC to CPERR, cap 1). Verify live customizing in display mode; training data never authorizes changes."
+  },
+  {
+    "kind": "SAP Help",
+    "title": "MFS Telegrams: Communication ACK vs Business Confirmation (WTCO)",
+    "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9832125c23154a179bfa1784cdc9577a/b02618545685024be10000000a44176d.html",
+    "tags": "mfs telegram wt ack wtco life scan handshake confirmation business communication",
+    "summary": "A communication ACK (handshake R/A) confirms only wire receipt and matching sequence. A WTCO telegram or WT confirmation is a business confirmation that moves stock. Never treat an ACK as physical arrival, or an empty telegram lookup as proof of dispatch failure."
+  },
+  {
+    "kind": "SAP Help",
+    "title": "MFS Telegram Queue Status C/E and /SCWM/MFS_PROCESS_TELE_Q",
+    "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9832125c23154a179bfa1784cdc9577a/b02618545685024be10000000a44176d.html",
+    "tags": "mfs queue status c e error retry /scwm/mfs_process_tele_q telegram buffer sequence",
+    "summary": "Do not generalize single-letter queue status. In the observed LW01 incoming MFS TQ domain C was Error and E was Retry; check the exact live direction and status label. /SCWM/MFS_PROCESS_TELE_Q is a standard scoped recovery function module; never run mass retries or delete entries."
+  },
+  {
+    "kind": "SAP Help",
+    "title": "MFS Action Determination and Converter Diagnostics (SLG1/SE37/ST22)",
+    "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9832125c23154a179bfa1784cdc9577a/48d04dbeace2581ce10000000a42189c.html",
+    "tags": "mfs action determination scan /scwm/mfsact_sp slg1 se37 st22 /scwm/mfs_send moveteletotal2str",
+    "summary": "Action determination maps warehouse, CP type and telegram type to an action FM (e.g. LW01/MI/SCAN to 05 /SCWM/MFSACT_SP). Correlate SLG1 (WME/MFS) and ST22/SE37 display checks by timestamp before attributing a converter conflict such as /SCWM/MFS_MOVETELETOTAL2STR to a specific WT."
+  }
+]

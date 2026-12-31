@@ -1,0 +1,29 @@
+# Solution lifecycle, warehouse conversion and deployment
+
+## Choose the installed solution and capabilities
+
+Record backend product and release/FPS (System → Status in classic GUI where available), component versions, client, warehouse, connected ERP and transport landscape. Confirm embedded, decentralized on S/4HANA, legacy SCM EWM or S/4HANA Cloud Public Edition. In Public Edition confirm activated scope and configuration activities, business roles/catalogs, applications and released APIs using CLOUDWM, CLOUDLEARN and CLOUDAPI. For private/on-premise verify entitlement for basic or advanced functions, actual activated features and IMG documentation before designing. For decentralized integration use the version-matched DECINT guide and distinguish ERP source release, ALE/IDoc, CVI, replication, qRFC and middleware. Cloud or legacy documentation can differ from the target.
+
+## LE-WM conversion and cutover (LEWM, LESTOCK, LEBIN)
+
+- Inventory the source warehouse and classify data separately: warehouse products, storage bins, quants, storage units/HUs, fixed bins, inventory completeness, and open transactional documents. Map organizational keys and source storage unit types to packaging materials, including WM units where relevant. Validate stock status, owner and special stock.
+- Check installed migration path: the storage bin cockpit route documents /SCWM/MIG_FILE_MC and source function L_WM_GET_DATA. Check version prerequisites and installed object documentation. Validate source extract keys, duplicates, missing target storage types/sections, capacity and bin limits before upload.
+- For initial stock transfer, establish a controlled cutoff and reconcile open deliveries before migration. Confirm target bins, HU types, packaging material and mappings. Validate balances by storage location, product, batch, stock attributes, bin and HU against the frozen source. Review explicit exclusions and resolve via business-approved disposition. Reconcile HU nesting and serial counts separately.
+- Do a representative rehearsal with rejected rows and recovery, then determine elapsed time and freeze interval. Capture accepted/failed/unresolved objects on each run. Avoid duplicate stock on retry. Confirm ERP inventory treatment and EWM quantities at the same effective time. See advanced.md for separate initial migration object EWM_STOCK_2.
+- Prove receiving, shipping, internal movement and inventory in the new warehouse with expected results, application logs and interface acknowledgment. Track configuration transports and master loads separately. A rollback after real movements requires reconciliation and an explicit cutback design.
+
+## Decentralized master data (DRFMASTER, DECINT)
+
+For a missing product or partner use source identity → eligible distribution model/filter → outbound payload → receiver inbound result → target material/BP mapping → warehouse extension → document use. In the documented decentralized ALE scenario customer and vendor records are transferred using their source master records even with CVI. Check the actual configured replication mechanism, source material number format, units, plants/storage locations, batch/class data, and independent BP roles. Compare existing target identifiers before any resend. Determine whether subsequent warehouse-specific extension is required. Avoid forcing a full distribution to diagnose one product.
+
+## Design, transport and acceptance workbench
+
+Use a reference process and a working control for each requirement. Document process variants and exceptions, source system, decision keys, master data, scope, configuration dependencies, test ID, expected document/status/quantity, actual evidence, and unresolved issues. Read actual IMG view keys and field documentation. Compare by full customizing key and scope, including generic entries. Check dependent profiles, condition records, number ranges and warehouse-specific master data. In transport organizer distinguish configuration and workbench requests, object keys, ownership, target and dependency order. Verify imported entries in the target and test after configuration and required master data arrive. Treat activation and business-data movement separately. For go-live check queue backlog, scheduler and jobs, printers, RF devices, external systems and operational readiness.
+
+## Operational health and data lifecycle (OPSGUIDE, SECLEGACY)
+
+Use the release-specific S/4HANA Operations Guide for scheduled jobs, monitoring and data volume. Analyze by retention requirements, completed versus open business objects, linked documents, historical reporting and retrieval needs. Verify eligible archiving objects and residence prerequisites in the installed system (SARA or supported tools). Separate write, verification and delete phases. For access failures capture precise message, user context, warehouse and immediate SU53 where relevant. Use available role or authorization-trace display with the responsible security owner. Legacy security guide provides historical object leads only. Confirm exact roles and authorization objects against installed documentation.
+
+## Business Suite EWM to decentralized EWM on S/4HANA (EWMMIG)
+
+Use the version-specific migration guide for the target release, including the supported migration cockpit scenario. Establish warehouse-specific configuration and warehouse/master data prerequisites, including product and packaging materials, bins, batches, owner/entitlement BPs and special stock references (vendor consignment, project and sales order as applicable). For consignment verify supplier and applicable purchasing info records before transfer. Compare custom extensions against migration object capabilities of the target. Plan open documents and stock cutoff independently and reconcile on both sides. Verify each configuration, master data and stock load against the target guide.

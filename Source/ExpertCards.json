@@ -1,0 +1,290 @@
+[
+  {
+    "id": "expert-01",
+    "source": "windows.md",
+    "heading": "Read before interacting",
+    "tags": "session stale screen idle connection credentials",
+    "check": "Verify current connection, active modal and visible SID/client; a remembered screen is not current evidence.",
+    "stop": "Stop on authentication or stale state; no credentials in prompts."
+  },
+  {
+    "id": "expert-02",
+    "source": "monitor.md",
+    "heading": "Monitor investigation",
+    "tags": "monitor blank empty alv filters variant history",
+    "check": "Verify warehouse, exact object, variant, maximum hits, open versus history and date basis before interpreting an empty result.",
+    "stop": "Do not invoke monitor methods that change data."
+  },
+  {
+    "id": "expert-03",
+    "source": "monitor.md",
+    "heading": "Choose the starting key",
+    "tags": "hu sscc nesting hierarchy count bin quantity",
+    "check": "Match external HU identification, parent/children, position and task history; count contents once.",
+    "stop": "Do not infer quantity from outer and inner HU totals together."
+  },
+  {
+    "id": "expert-04",
+    "source": "flow.md",
+    "heading": "Receive and put away",
+    "tags": "receipt putaway inbound gr delivery warehouse task missing",
+    "check": "Match item receipt/open quantity, GR history, existing WT history, HU and current process step; inspect destination search or block.",
+    "stop": "Do not post GR again when outcome is uncertain."
+  },
+  {
+    "id": "expert-05",
+    "source": "flow.md",
+    "heading": "Pick and ship",
+    "tags": "wave release picking outbound shortage task stock",
+    "check": "Match outbound item, wave membership and release log, remaining quantity and existing tasks; compare eligible stock attributes.",
+    "stop": "Do not release a wave merely to diagnose it."
+  },
+  {
+    "id": "expert-06",
+    "source": "flow.md",
+    "heading": "Exceptions, cancellation and return",
+    "tags": "reversal cancellation received putaway procurement returns",
+    "check": "Distinguish rejection, receipt reversal, return and stock-level reversal; inspect exact item and movement history plus physical state, installed release and eligibility.",
+    "stop": "No generic reverse sequence; no reversal or posting."
+  },
+  {
+    "id": "expert-07",
+    "source": "execution.md",
+    "heading": "WO creation rules",
+    "tags": "wocr warehouse order split limits filters",
+    "check": "Compare task queue/activity area, WOCR search order, filters, sorting, limits and creation log against a working order.",
+    "stop": "Do not cancel live orders to test grouping."
+  },
+  {
+    "id": "expert-08",
+    "source": "execution.md",
+    "heading": "Resource and RF diagnosis",
+    "tags": "rf system guided resource work queue order eligibility",
+    "check": "Check real WO status, assignment, queue group sequence, execution environment, equipment and existing locks.",
+    "stop": "Do not seize another resource's work."
+  },
+  {
+    "id": "expert-09",
+    "source": "execution.md",
+    "heading": "Resource and RF diagnosis",
+    "tags": "barcode scan verification rf field format suffix",
+    "check": "Compare exact prompt, verification profile, raw format, leading zeros, suffix and screen flow; check whether Enter arrives automatically.",
+    "stop": "Do not use guessed verification flags or replay confirmations."
+  },
+  {
+    "id": "expert-10",
+    "source": "execution.md",
+    "heading": "Process and layout control",
+    "tags": "posc losc intermediate storage process deconsolidation",
+    "check": "Trace HU storage process, completed/current steps, and physical route after business process selection.",
+    "stop": "Do not bypass an intermediate required step."
+  },
+  {
+    "id": "expert-11",
+    "source": "execution.md",
+    "heading": "Replenishment",
+    "tags": "replenishment threshold fixed bin planned demand",
+    "check": "Identify method, fixed bin, thresholds, demand, available stock and existing replenishment tasks.",
+    "stop": "Do not create work merely to test determination."
+  },
+  {
+    "id": "expert-12",
+    "source": "execution.md",
+    "heading": "Storage-bin capacity diagnosis (CAPCHECK)",
+    "tags": "capacity bin weight volume reservation putaway",
+    "check": "Compare actual capacity method, compatible units, pending WT reservations, product/HU contribution and limits.",
+    "stop": "Do not modify bin limits to force eligibility."
+  },
+  {
+    "id": "expert-13",
+    "source": "config.md",
+    "heading": "Determination workbench",
+    "tags": "wpt process type determination indicator item category",
+    "check": "Compare persisted WPT, actual determination-time keys, candidate rows and first match versus a comparable item.",
+    "stop": "Do not assume current customizing explains historical determination."
+  },
+  {
+    "id": "expert-14",
+    "source": "config.md",
+    "heading": "Determination workbench",
+    "tags": "putaway search sequence storage type section eligibility bin",
+    "check": "Inspect actual WPT/storage process, search sequence, section and bin checks, mixed storage, capacity and blocks.",
+    "stop": "No shared configuration adjustment without scoped impact analysis."
+  },
+  {
+    "id": "expert-15",
+    "source": "mapping.md",
+    "heading": "Locate the first wrong value",
+    "tags": "erp delivery mapping item category header differentiation sender",
+    "check": "Compare source business system and payload at creation with resolved header and item types and mapping direction.",
+    "stop": "Do not invert an incoming mapping or alter a shared row on a guess."
+  },
+  {
+    "id": "expert-16",
+    "source": "inventory.md",
+    "heading": "Establish the comparison grain",
+    "tags": "stock availability physical im differences quant owner batch",
+    "check": "Compare compatible units, stock attributes, owner, entitlement, availability group and aligned snapshot; distinguish available and physical stock.",
+    "stop": "Do not treat system quantities as physical count evidence."
+  },
+  {
+    "id": "expert-17",
+    "source": "inventory.md",
+    "heading": "Establish the comparison grain",
+    "tags": "physical inventory recount count difference document tolerance",
+    "check": "Inspect PI document/item, scope, status, actual observed count, recount and tolerance; separate count from EWM adjustment and ERP posting.",
+    "stop": "Blank is not zero; do not post differences as a diagnostic."
+  },
+  {
+    "id": "expert-18",
+    "source": "special.md",
+    "heading": "Quality and returns",
+    "tags": "quality inspection lot usage decision stock follow up",
+    "check": "Match inspection reference, ownership, rule, decision and actual resulting movement/current stock category.",
+    "stop": "Do not release inspection stock for troubleshooting."
+  },
+  {
+    "id": "expert-19",
+    "source": "special.md",
+    "heading": "Production supply",
+    "tags": "production staging pmr component psa consumption",
+    "check": "Match order, component, supply area, control cycle, requested unit and staging versus consumption references.",
+    "stop": "Confirmed staging does not establish consumption."
+  },
+  {
+    "id": "expert-20",
+    "source": "special.md",
+    "heading": "Material flow system",
+    "tags": "mfs plc telegram acknowledgement handshake segment retry",
+    "check": "Match exact HU, WT, communication points, segment, PLC/channel, sequence, timestamp, transport ACK and business state.",
+    "stop": "ACK is not confirmation; do not restart channels or replay telegrams."
+  },
+  {
+    "id": "expert-21",
+    "source": "special.md",
+    "heading": "Yard, shipping and receiving",
+    "tags": "yard freight door appointment tu loading",
+    "check": "Establish whether TU or freight order drives the process; compare stop, arrival, yard location, door and load status.",
+    "stop": "Do not require a TU if the installed flow uses freight orders."
+  },
+  {
+    "id": "expert-22",
+    "source": "special.md",
+    "heading": "Hazardous substances, shelf life and compliance (HAZMASTER, SLED)",
+    "tags": "shelf life expiration batch hazardous compliance putaway",
+    "check": "Check deployed compliance model, batch expiry, delivery date, minimum remaining shelf life and applicable storage restrictions.",
+    "stop": "Do not override compliance or quality holds."
+  },
+  {
+    "id": "expert-23",
+    "source": "technical.md",
+    "heading": "Delivery or movement missing across systems",
+    "tags": "qrfc smq1 smq2 sysfail luw sender receiver",
+    "check": "Determine direction and integration mechanism; identify first blocked LUW and correlate exact business key with receiver status/log.",
+    "stop": "Never mass restart, skip or delete entries; verify target before retry."
+  },
+  {
+    "id": "expert-24",
+    "source": "technical.md",
+    "heading": "Local failure triage",
+    "tags": "dump st22 update sm13 lock authorization su53",
+    "check": "Record precise message, step, user and timestamp, then match appropriate authorized display log and persisted state.",
+    "stop": "No lock deletion, role changes or repeated posting."
+  },
+  {
+    "id": "expert-25",
+    "source": "technical.md",
+    "heading": "Developer lookup",
+    "tags": "ddic table ordim aqua quan guid join",
+    "check": "Verify candidate DDIC structures for installed release; match client, warehouse, internal IDs and cardinality; reconcile base totals.",
+    "stop": "Prefer application display/released APIs; no direct table writes."
+  },
+  {
+    "id": "expert-26",
+    "source": "advanced.md",
+    "heading": "Initial warehouse stock migration (MIGSTOCK)",
+    "tags": "migration ewm stock initial load cutoff exclusions",
+    "check": "Verify installed migration object, cutoff, units, owner/batch/HU/serial keys and eligible/excluded rows. Reconcile accepted and unresolved keys.",
+    "stop": "Do not rerun an initial load as a delta."
+  },
+  {
+    "id": "expert-27",
+    "source": "advanced.md",
+    "heading": "Direct production goods receipt (SYNCGR, GMAPI)",
+    "tags": "synchronous production goods receipt material document embedded",
+    "check": "Confirm actual deployment, configured movement, production reference and material document; check whether an inbound delivery is expected.",
+    "stop": "Do not duplicate material movement."
+  },
+  {
+    "id": "expert-28",
+    "source": "advanced.md",
+    "heading": "HU printing (HUPRINT)",
+    "tags": "hu printing label ppf spool printer output",
+    "check": "Trace HU event, output framework, action/condition determination, processing log, spool and printer.",
+    "stop": "A spool or label is not dispatch proof; avoid duplicate printing."
+  },
+  {
+    "id": "expert-29",
+    "source": "interfaces.md",
+    "heading": "Released delivery APIs (INBAPI, OUTAPI, CLOUDAPI)",
+    "tags": "odata api etag conflict metadata gateway",
+    "check": "Verify released entity/action and installed version, exact key, metadata, authorization and current entity version if ETags apply.",
+    "stop": "No mutation or retry after uncertain outcome."
+  },
+  {
+    "id": "expert-30",
+    "source": "interfaces.md",
+    "heading": "External WCU and warehouse robotics (WCU, ISO2025, ROBOT)",
+    "tags": "robotics wcu idoc mission robot task acknowledgement",
+    "check": "Identify responsible system and exact task/HU/mission, source/destination, operator or robot status and message direction.",
+    "stop": "Do not equate external acknowledgement with physical completion."
+  },
+  {
+    "id": "expert-31",
+    "source": "lifecycle.md",
+    "heading": "Choose the installed solution and capabilities",
+    "tags": "deployment release embedded decentralized cloud fps version",
+    "check": "Check actual SID/client and product release, deployment and activated scope; compare edition-specific documentation.",
+    "stop": "No universal transaction or feature availability claim."
+  },
+  {
+    "id": "expert-32",
+    "source": "lifecycle.md",
+    "heading": "Decentralized master data (DRFMASTER, DECINT)",
+    "tags": "master data replication decentralized drf ale product partner",
+    "check": "Trace eligible source/filter, outbound message, receiver status, BP/material mapping and warehouse extension.",
+    "stop": "Do not force full distribution for one missing object."
+  },
+  {
+    "id": "expert-33",
+    "source": "optimization.md",
+    "heading": "RF exception determination (RFEX)",
+    "tags": "rf exception code business context internal mapping short pick",
+    "check": "Match actual screen and step, allowed exception, mapping, quantity and follow-up tasks or differences.",
+    "stop": "Do not substitute a code from another warehouse."
+  },
+  {
+    "id": "expert-34",
+    "source": "optimization.md",
+    "heading": "Measurement services and KPIs (MEASURE, MEASURE2)",
+    "tags": "kpi measurement dock stock backlog productivity snapshot",
+    "check": "Define grain, time window, units, eligibility and denominator; compare actual source objects and incomplete records.",
+    "stop": "Do not combine unlike units or report unsupported accuracy."
+  },
+  {
+    "id": "expert-35",
+    "source": "optimization.md",
+    "heading": "Packaging and units (PACKDET, UPB, BATCHUOM)",
+    "tags": "packaging specification determination batch uom conversion",
+    "check": "Check process keys, active specification, access/validity, eligible levels and quantity/weight/volume/units; verify batch-specific conversion.",
+    "stop": "Do not infer unit equivalence."
+  },
+  {
+    "id": "expert-36",
+    "source": "sources.md",
+    "heading": "Implementation",
+    "tags": "documentation source release references official guide",
+    "check": "Use the locally indexed SAP Help/Learning or relevant public KBA lead and verify installed release and process before applying guidance.",
+    "stop": "The source index is reference material, not observed SAP evidence."
+  }
+]

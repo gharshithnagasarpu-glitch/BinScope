@@ -1,0 +1,128 @@
+[
+  {
+    "id": "mfs-ack",
+    "source": "verified dummy observation; de-identified",
+    "tags": "mfs ack wtco confirmation telegram sequence",
+    "observed": "Two conveyor legs had separate WTCO confirmations; communication ACK alone did not confirm warehouse tasks.",
+    "hypothesis": "A missing business action or missing WTCO may explain a discrepancy; no cause without logs.",
+    "safeCheck": "Compare exact linked telegram sequence and WT status; independent HU location readback.",
+    "stop": "No duplicate telegram or manual task confirmation."
+  },
+  {
+    "id": "incoming-status",
+    "source": "verified A4H/100 LW01 incoming TQ labels",
+    "tags": "mfs incoming buffer tq status c e retry value help",
+    "observed": "Incoming MFS TQ value help showed C = Error, E = Retry in this specific domain.",
+    "hypothesis": "A failed processing step may leave the entry in error; status letters are not generic.",
+    "safeCheck": "Read exact direction, active status label, PLC/channel/sequence and application log.",
+    "stop": "No mass retry, delete or repeat a processed entry."
+  },
+  {
+    "id": "action-determination",
+    "source": "verified dummy observation; de-identified",
+    "tags": "mfs action determination cp type md mo wtco",
+    "observed": "A missing action mapping for the outlet CP type blocked WTCO processing; decision and outlet types differed.",
+    "hypothesis": "A mapping gap is plausible only when current log/configuration agrees.",
+    "safeCheck": "Display exact CP type, telegram type, action and linked message; verify readback of specific WT.",
+    "stop": "No global configuration change or new telegram."
+  },
+  {
+    "id": "conveyor-vs-final",
+    "source": "verified dummy observation; de-identified",
+    "tags": "mfs conveyor last leg final putaway open warehouse task hu",
+    "observed": "Both intermediate conveyor tasks became confirmed while final normal putaway remained open; quantity was not the reason for two confirmations.",
+    "hypothesis": "An additional physical putaway step may be required.",
+    "safeCheck": "Read exact final WT, WO, source/destination and HU location in display mode.",
+    "stop": "Do not equate all conveyor ACKs with final putaway."
+  },
+  {
+    "id": "rf-order-selection",
+    "source": "verified dummy observation; de-identified",
+    "tags": "rf its suitable warehouse orders not found queue rsrc resource group",
+    "observed": "RF could not select a WO assigned to a PLC queue while the resource was using an internal RF queue.",
+    "hypothesis": "Queue eligibility mismatch may be involved; a missing suitable WO message alone does not prove it.",
+    "safeCheck": "Check exact open WO/WT and queue, /SCWM/RSRC, /SCWM/QSEQ and /SCWM/T346 operating environment.",
+    "stop": "Do not modify the shared queue or cancel/recreate tasks."
+  },
+  {
+    "id": "rf-group-eligibility",
+    "source": "verified dummy observation; de-identified",
+    "tags": "rf change queue not in resource group qseq environment",
+    "observed": "A test queue was added to a dedicated group but the PLC operating environment still made WO unsuitable for manual RF.",
+    "hypothesis": "A resource-group assignment alone may not make a PLC queue RF-compatible.",
+    "safeCheck": "Compare queue purpose, operating environment, resource group and exact WO; preserve other resources.",
+    "stop": "No shared PLC queue reassignment."
+  },
+  {
+    "id": "rf-blank-x",
+    "source": "verified dummy observation; unresolved root cause",
+    "tags": "its rf parameter value must be blank x barcode source hu source bin",
+    "observed": "The exact blank-or-X parameter error occurred after source verification. There was no confirmed failing function or parameter.",
+    "hypothesis": "Runtime parameter mismatch is a hypothesis, not proof the verification field expects an X.",
+    "safeCheck": "Preserve the error; inspect exact open task and an existing scoped ST12 trace call hierarchy.",
+    "stop": "Do not substitute X, force confirmation or change ABAP."
+  },
+  {
+    "id": "trace-stages",
+    "source": "verified dummy observation; de-identified",
+    "tags": "st12 abap http trace collect hierarchy capture",
+    "observed": "A scoped trace file existed after stop; collection and call hierarchy analysis were not yet completed.",
+    "hypothesis": "The trace may locate the failing validator when collected and inspected.",
+    "safeCheck": "Select only the matching stopped trace by user/comment/request/time and preserve source files.",
+    "stop": "No discard or new trace while existing capture is unresolved."
+  },
+  {
+    "id": "connection-refused",
+    "source": "verified dummy observation; unresolved access",
+    "tags": "connection refused sap gui unavailable offline",
+    "observed": "SAP GUI returned Connection refused; this interrupted runtime-trace analysis.",
+    "hypothesis": "Endpoint availability is a separate issue; it does not establish the RF application's root cause.",
+    "safeCheck": "Wait for authorized login; resume at recorded checkpoint and verify live state anew.",
+    "stop": "No repeated reconnect attempts without agreed access."
+  },
+  {
+    "id": "ocr-stop",
+    "source": "verified synthetic OCR limitation",
+    "tags": "ocr vision stop x blank channel pixel checkbox",
+    "observed": "Vision can omit a lone X from a channel row even when the stop marker is present.",
+    "hypothesis": "A missing OCR glyph is unknown, not proof of running or stopped.",
+    "safeCheck": "Compare the exact geometrical cell with the screen; pixel signal is advisory only.",
+    "stop": "No channel start based on missing OCR text."
+  },
+  {
+    "id": "ocr-scope",
+    "source": "verified OCR limitation; source label not live authentication",
+    "tags": "ocr warehouse lw01 lwo1 system client identity",
+    "observed": "OCR can confuse zero with letter O; a native window title may not prove warehouse identity.",
+    "hypothesis": "Scope cannot be established when title/status/header disagree.",
+    "safeCheck": "Compare exact independent system/client/warehouse and fresh pinned window; hold on ambiguity.",
+    "stop": "Never silently normalize identifiers or change scope."
+  },
+  {
+    "id": "history-dump",
+    "source": "verified prior diagnosis; de-identified",
+    "tags": "st22 se37 mfs converter ev telegram structure scalar",
+    "observed": "A historical converter structure-vs-scalar mismatch required checking function interfaces and timestamps.",
+    "hypothesis": "A historical dump may relate to a current failure only if exact context matches.",
+    "safeCheck": "Correlate ST22/SE37 display evidence with current task/telegram/user/time.",
+    "stop": "No standard ABAP body edits or unrelated repair takeover."
+  },
+  {
+    "id": "single-action",
+    "source": "verified offline safety design; synthetic fixture",
+    "tags": "approval preview retry duplicate readback uncertainty stop",
+    "observed": "A stopped or uncertain mock action remained consumed and could not be repeated; verified outcome required independent readback.",
+    "hypothesis": "A successful dispatch receipt alone is not business verification.",
+    "safeCheck": "Preview one exact scoped action, approve explicitly, consume once, independently verify or halt.",
+    "stop": "No auto retry, broad approval or real action in this candidate."
+  },
+  {
+    "id": "auth-boundary",
+    "source": "verified offline design; native AX unverified",
+    "tags": "accessibility ax read only control identifier window dialog",
+    "observed": "A native SAP window can be recognized by its owner and title; actual stable AX controls have not yet been proven.",
+    "hypothesis": "A visible screenshot may still expose no usable stable structural controls.",
+    "safeCheck": "Use an owner-approved bounded metadata-only capability probe with two independent matching reads.",
+    "stop": "No permission prompt, coordinate guesses, input or live action."
+  }
+]
